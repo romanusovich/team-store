@@ -25,6 +25,8 @@ export function getItems(): CartItem[] {
 // Понадобится на странице каталога
 // addEventListener для кнопки добавления в корзину
 export function addItem(item: Product): void {
+    console.log(item);
+    
     const existingItem = cart.find(cartItem => cartItem.id === item.id);
     if (existingItem) {
         existingItem.quantity += 1;
