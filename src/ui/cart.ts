@@ -10,9 +10,10 @@ import {
   clearCart,
   removeItem,
 } from "../cart/cart";
+import { calculateTotal, PROMO_CODE } from "../cart/calculateTotal";
 
 let promoCode = "";
-let promoApplied = false;
+let appliedPromo = "";
 let promoMessage = "";
 
 let sumText: HTMLElement;
@@ -146,7 +147,7 @@ function createSummary(container: HTMLElement): HTMLElement {
 
   const input = createElement("input", "promo-input") as HTMLInputElement;
   input.type = "text";
-  input.placeholder = "Промокод SALE10";
+  input.placeholder = `Промокод ${PROMO_CODE}`;
   input.value = promoCode;
 
   const promoButton = createElement("button");
@@ -160,11 +161,11 @@ function createSummary(container: HTMLElement): HTMLElement {
   promoButton.addEventListener("click", () => {
     promoCode = input.value.trim();
 
-    if (promoCode === "SALE10") {
-      promoApplied = true;
+    if (promoCode === PROMO_CODE) {
+      appliedPromo = promoCode;
       promoMessage = "Промокод применён";
     } else {
-      promoApplied = false;
+      appliedPromo = "";
       promoMessage = "Такого промокода нет";
     }
 
@@ -184,7 +185,7 @@ function createSummary(container: HTMLElement): HTMLElement {
     alert("Спасибо за покупку!");
     clearCart();
     promoCode = "";
-    promoApplied = false;
+    appliedPromo = "";
     promoMessage = "";
     renderCart(container);
   });
@@ -196,15 +197,13 @@ function createSummary(container: HTMLElement): HTMLElement {
 }
 
 function updateSummary(): void {
-  let total = 0;
-  for (const item of getItems()) {
-    total += item.price * item.quantity;
-  }
+  const { subtotal, discount, total } = calculateTotal(
+    getItems(),
+    appliedPromo,
+  );
 
-  const discount = promoApplied ? Math.round(total * 0.1) : 0;
-
-  sumText.textContent = `Сумма: ${total} $`;
+  sumText.textContent = `Сумма: ${subtotal} $`;
   discountText.textContent = `Скидка: −${discount} $`;
-  discountText.hidden = discount === 0; // без скидки строку прячем
-  totalText.textContent = `Итого: ${total - discount} $`;
+  discountText.hidden = discount === 0;
+  totalText.textContent = `Итого: ${total} $`;
 }
