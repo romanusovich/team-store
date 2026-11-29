@@ -16,7 +16,7 @@ export function calculateTotal(
   }
   let discount = 0;
   if (promoCode === "SALE10") {
-    discount = subtotal * 0.1;
+    discount = Math.round((subtotal * 10) / 100);
   }
   const total = subtotal - discount;
   return { subtotal, discount, total };
