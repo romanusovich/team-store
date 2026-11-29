@@ -18,7 +18,7 @@ export function calculateTotal(
     subtotal += item.price * item.quantity;
   }
   let discount = 0;
-  if (promoCode === "PROMO_CODE") {
+  if (promoCode === PROMO_CODE) {
     discount = Math.round((subtotal * DISCOUNT_PERCENT) / 100);
   }
   const total = subtotal - discount;
