@@ -7,8 +7,17 @@ export interface CartTotals {
 }
 
 export function calculateTotal(
-  _items: Pick<CartItem, "price" | "quantity">[],
-  _promoCode?: string,
+  items: Pick<CartItem, "price" | "quantity">[],
+  promoCode?: string,
 ): CartTotals {
-  throw new Error("Not implemented");
+  let subtotal = 0;
+  for (const item of items) {
+    subtotal += item.price * item.quantity;
+  }
+  let discount = 0;
+  if (promoCode === "SALE10") {
+    discount = subtotal * 0.1;
+  }
+  const total = subtotal - discount;
+  return { subtotal, discount, total };
 }
