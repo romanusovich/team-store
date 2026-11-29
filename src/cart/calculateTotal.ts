@@ -6,6 +6,9 @@ export interface CartTotals {
   total: number;
 }
 
+export const PROMO_CODE = "SALE10";
+const DISCOUNT_PERCENT = 10;
+
 export function calculateTotal(
   items: Pick<CartItem, "price" | "quantity">[],
   promoCode?: string,
@@ -15,8 +18,8 @@ export function calculateTotal(
     subtotal += item.price * item.quantity;
   }
   let discount = 0;
-  if (promoCode === "SALE10") {
-    discount = Math.round((subtotal * 10) / 100);
+  if (promoCode === "PROMO_CODE") {
+    discount = Math.round((subtotal * DISCOUNT_PERCENT) / 100);
   }
   const total = subtotal - discount;
   return { subtotal, discount, total };
