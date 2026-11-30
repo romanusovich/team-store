@@ -96,13 +96,19 @@ html {
 }
 
 .header__cart-link {
+  padding: 15px 15px 15px 23px;
   position: relative;
 
   span {
     position: absolute;
-    top: -10px;
-    left: -10px;
+    top: 7px;
+    left: 5px;
   }
+}
+
+.header__cart-link--active {
+  border: 3px solid #2f1111;
+  border-radius: 23px;
 }
 
 .main {

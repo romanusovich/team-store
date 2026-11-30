@@ -29,6 +29,7 @@ export function renderCatalog() {
       const item = createElement("li", product.id.toString(), "products__item");
       const openDetails = (): void => {
         document.body.append(createModal(product));
+        document.body.style.overflow = "hidden";
       };
       const img = createElement("img", "", "products__img") as HTMLImageElement;
       img.src = product.imageUrl;
