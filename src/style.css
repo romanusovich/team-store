@@ -214,6 +214,7 @@ html {
   background-color: rgb(239, 210, 177);
   padding: 20px;
   border-radius: 12px;
+  cursor: pointer;
 }
 
 .products__img {
@@ -233,6 +234,7 @@ html {
 }
 
 .products__btn {
+  position: relative;
   padding: 8px 12px;
   border: 2px solid #343434;
   border-radius: 12px;
@@ -312,6 +314,7 @@ html {
 
 .cart-promo {
   display: flex;
+  flex-wrap: wrap;
   gap: 5px;
 }
 
@@ -332,4 +335,51 @@ html {
 .cart-empty {
   padding: 20px;
   text-align: center;
+}
+
+.modal-overlay {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(20, 19, 17, 0.8);
+  z-index: 22;
+}
+
+.modal-content {
+  position: relative;
+  width: 30%;
+  min-width: 356px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 75px 26px 16px;
+  background-color: #ebeec4;
+  border-radius: 40px;
+}
+
+.close__btn {
+  position: absolute;
+  top: 23px;
+  right: 23px;
+  padding: 4px 13px;
+  border-radius: 100px;
+  border: 1px solid #343434;
+  background-color: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+  transition: all 0.3s;
+
+  &:hover {
+    background-color: #665f55;
+    color: #e1d4c9;
+  }
 }
