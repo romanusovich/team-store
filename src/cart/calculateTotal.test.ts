@@ -63,4 +63,29 @@ describe("calculateTotal", () => {
       expect(result).toEqual({ subtotal: 100, discount: 0, total: 100 });
     });
   });
+
+  describe('live coding', () => {
+    it("Првильно округляет грничные скидки", () => {
+      const items = [{price: 9, quantity: 1}];
+      const promo = 'SALE10';
+      const result = calculateTotal(items, promo);
+      expect(result).toEqual({subtotal: 9, discount: 1, total: 8})
+    })
+  })
+  it("Првильно округляет грничные скидки", () => {
+    const items = [{price: 4, quantity: 1}];
+    const promo = 'SALE10';
+    const result = calculateTotal(items, promo);
+    expect(result).toEqual({subtotal: 4, discount: 0, total: 4})
+  })
+
+  it("Не принемет промо-код в нижнем регистре", () =>  {
+    const result = calculateTotal([{price: 100, quantity: 1}], "sale10");
+    expect(result).toEqual({subtotal: 100, discount: 0, total: 100})
+  })
+  it("Не принемет промо-код в нижнем регистре", () =>  {
+    const result = calculateTotal([{price: 100, quantity: 1}], " SALE10 ");
+    expect(result).toEqual({subtotal: 100, discount: 0, total: 100})
+  })
 });
+

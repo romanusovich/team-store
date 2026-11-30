@@ -4,7 +4,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        about: './about.html',
+        about: './index.html',
         catalog: './catalog.html',
         cart: './cart.html'
       },
