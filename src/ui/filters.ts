@@ -2,11 +2,14 @@ import { CATEGORIES, PRODUCTS } from "../data/products.ts";
 import { createElement } from "../utils.ts";
 import {
   resetFilterState,
-  setDefaultLimits,
   setFilterState,
   subscribeFilters,
   type SortOrder,
-} from "../store.ts";;
+} from "../store.ts";
+
+const ruCategories = ["Все категории","Телефоны","Ноутбуки","Планшеты"]
+
+const categories = CATEGORIES.map((category, index) => ({ [category]: ruCategories[index] }))
 
 const main = document.querySelector(".main");
 
@@ -16,10 +19,12 @@ export function renderFilterElements() {
 
   main?.append(filters);
   //categories
-  const options = CATEGORIES.map((category) => {
+  const options = categories.map((category) => {
+    const key = Object.keys(category)[0].toLowerCase()
+    
     const option = createElement("option", "", "");
-    option.setAttribute("value", category.toLowerCase());
-    option.textContent = category;
+    option.setAttribute("value", key);
+    option.textContent = Object.values(category)[0] ?? "";
     return option;
   });
 
@@ -27,14 +32,14 @@ export function renderFilterElements() {
   //search
   const search = createElement("input", "search", "") as HTMLInputElement;
   search.type = "search";
-  search.placeholder = "search by name";
+  search.placeholder = "Поиск по имени";
 
   //sort by price
   const sortSelect = createElement("select", "sort", "") as HTMLSelectElement;
-  const sortOptions = ["default", "price-asc", "price-desc"].map((el) => {
+  const sortOptions = [["default", "По умолчнию"], ["asc", "По возрастнию"], ["desc", "По уменьшению"]].map((el) => {
     const option = createElement("option", "", "");
-    option.setAttribute("value", el.toLowerCase());
-    option.textContent = el;
+    option.setAttribute("value", el[0].toLowerCase());
+    option.textContent = el[1];
     return option;
   });
   sortSelect.append(...sortOptions)
@@ -62,7 +67,7 @@ export function renderFilterElements() {
   //button reset
   const resetBtn = createElement("button", "reset", "filters__reset") as HTMLButtonElement;
   resetBtn.type = "button";
-  resetBtn.textContent = "Reset";
+  resetBtn.textContent = "Сброс";
 
   setFilterState({ minPrice: minLimit, maxPrice: maxLimit });
 

@@ -1,6 +1,6 @@
-export const CATEGORIES = ["All", "Phones", "Laptops", "Tablets"];
+export const CATEGORIES = ["all", "Phones", "Laptops" ,"Tablets"];
 
-export type Category = typeof CATEGORIES[number];
+export type Category = "Phones" | "Laptops" | "Tablets";
 
 export interface Product {
   id: number;

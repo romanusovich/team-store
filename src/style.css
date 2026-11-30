@@ -131,6 +131,19 @@ html {
   width: 100%;
   text-align: center;
 }
+.about__wrapper {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  li {
+    font-size: 1.1rem;
+  }
+}
 
 .Sergei,
 .Roman {
