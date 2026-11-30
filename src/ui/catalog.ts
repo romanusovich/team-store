@@ -30,7 +30,6 @@ export function renderCatalog() {
       const openDetails = (): void => {
         document.body.append(createModal(product));
       };
-      item.addEventListener("click", openDetails);
       const img = createElement("img", "", "products__img") as HTMLImageElement;
       img.src = product.imageUrl;
       img.alt = product.name;
@@ -41,10 +40,18 @@ export function renderCatalog() {
       const price = createElement("span", "", "products__price");
       price.textContent = "$ " + product.price.toString();
 
+      item.addEventListener("click", (evt) => {
+        if(evt.target === item || evt.target === img || evt.target === title || evt.target === price) {
+          openDetails()
+        }
+      });
+
       const button = createElement("button", "add-card", "products__btn");
       button.textContent = "add to card";
-      button.addEventListener("click", () => {
-        addItem(product);
+      button.addEventListener("click", (evt) => {
+        if (evt.target === button) {
+          addItem(product);
+        }
       });
 
       item.append(img, title, price, button);
