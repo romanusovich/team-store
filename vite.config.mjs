@@ -1,14 +1,13 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from "vite";
 
 export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        about: './about.html',
-        catalog: './catalog.html',
-        cart: './cart.html'
+        about: "./index.html",
+        catalog: "./catalog.html",
+        cart: "./cart.html",
       },
     },
   },
 });
-
