@@ -203,9 +203,9 @@ html {
 }
 
 .products {
-  max-width: 100vw;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 300px));
+  place-content: center;
   gap: 20px;
   margin-bottom: 60px;
 }
